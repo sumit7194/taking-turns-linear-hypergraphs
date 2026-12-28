@@ -1,6 +1,6 @@
 # Taking turns when some groups must never be complete
 
-**AI-assisted. Proved and checked by AI systems, not yet by a human expert.** The theorem has also been proved in the proof assistant Lean. I directed this work, and I am responsible for it. If you find a mistake, or an earlier paper that already has this result, please open an issue or write to me; corrections will be made in public.
+**AI-assisted. Proved and checked by AI systems, not yet by a human expert.** The theorem has also been proved in the proof assistant Lean. I directed this work, and I am responsible for it. If you find a mistake, or an earlier paper that already has this result, please open an issue; corrections will be made in public.
 
 Paper: [`paper/taking_turns.pdf`](paper/taking_turns.pdf). Part I is in plain words, without equations. Part II has the proof.
 
@@ -16,7 +16,7 @@ There is no condition on short cycles.
 
 - **Before:** Dhawan, Li, Methuku, Vo and Yuan ([arXiv:2610.08707](https://arxiv.org/abs/2610.08707), Corollary 5.1) have the same bound with 4r − 1 in place of 2r − 1. For edges of size 3 the constant inside the root goes from 14 to 6.
 - **Still open:** they ask whether r is enough (2 for edges of size 3). Theorem 1 does not answer this.
-- **Known for smaller classes:** without cycles of length four, the constant r was proved by Yu and Zhang ([arXiv:2610.06499](https://arxiv.org/abs/2610.06499), Corollary 1.6). The paper lists the other earlier work we know of.
+- **Known for smaller classes:** without cycles of length four, the constant r was proved by Yu and Zhang ([arXiv:2610.06499](https://arxiv.org/abs/2610.06499), Corollary 1.6). The paper lists the other earlier work we know of; [`SOURCES.md`](SOURCES.md) says how far each source was read.
 
 ## What is proved, and what is only computed
 
