@@ -2,7 +2,7 @@
 
 **AI-assisted. Proved and checked by AI systems, not yet by a human expert.** The theorem has also been proved in the proof assistant Lean. I directed this work, and I am responsible for it. If you find a mistake, or an earlier paper that already has this result, please open an issue; corrections will be made in public.
 
-Paper: [`paper/taking_turns.pdf`](paper/taking_turns.pdf). Part I is in plain words, without equations. Part II has the proof.
+Paper: [doi:10.5281/zenodo.25733145](https://doi.org/10.5281/zenodo.25733145), also here as [`paper/taking_turns.pdf`](paper/taking_turns.pdf). Part I is in plain words, without equations. Part II has the proof.
 
 ## The result
 
