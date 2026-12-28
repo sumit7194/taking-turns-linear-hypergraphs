@@ -1,6 +1,6 @@
 # Taking turns when some groups must never be complete
 
-**AI-assisted. Proved and checked by AI systems, not yet by a human expert.** I directed this work, and I am responsible for it. If you find a mistake, or an earlier paper that already has this result, please open an issue or write to me; corrections will be made in public.
+**AI-assisted. Proved and checked by AI systems, not yet by a human expert.** The theorem has also been proved in the proof assistant Lean. I directed this work, and I am responsible for it. If you find a mistake, or an earlier paper that already has this result, please open an issue or write to me; corrections will be made in public.
 
 Paper: [`paper/taking_turns.pdf`](paper/taking_turns.pdf). Part I is in plain words, without equations. Part II has the proof.
 
@@ -22,7 +22,7 @@ There is no condition on short cycles.
 
 - **Proved, by hand, in the paper:** Theorem 1. The proof does not use a computer.
 - **Computed:** `checks/check_L.py` tests the main steps of the proof on small random hypergraphs, with exact fractions. This can show a mistake. It cannot prove a statement about large d, and the proof does not depend on it.
-- **Not finished:** a formal proof in Lean has been started. The theorem is not formally verified.
+- **Proved in Lean 4 with Mathlib:** all of Theorem 1, without assumptions from other papers and with the three standard axioms only. See [`lean/README.md`](lean/README.md). Lean cannot tell whether a statement says what the paper says; that was compared by AI systems, not yet by a human.
 - **Not claimed:** that the result was unknown. We did not find it in print, but our search was limited.
 
 ## Check it yourself
@@ -33,14 +33,16 @@ Python 3, standard library only, about ten seconds:
 
 This runs the script for seeds 1, 2 and 3, compares the output with `expected/`, and prints the numbers that stand in the section "How it was checked" of the paper.
 
+For the Lean proof see [`lean/README.md`](lean/README.md).
+
 The PDF was made from `paper/taking_turns.tex` with [Tectonic](https://tectonic-typesetting.github.io).
 
 ## How it was made
 
-The proof, the program and the text were produced with AI systems under my direction: Kimi (Moonshot AI), GLM (Z.ai) and DeepSeek (DeepSeek) in the app Open Math OS, Claude (Anthropic) and Gemini (Google). Agents that had not written this version of the proof went through it line by line. The last section of the paper says who did what and what the checks caught. All of these readers are AI systems and can share blind spots. Anthropic, DeepSeek, Google, Moonshot AI and Z.ai have not reviewed or endorsed this work.
+The proof, the program and the text were produced with AI systems under my direction: Kimi (Moonshot AI), GLM (Z.ai) and DeepSeek (DeepSeek) in the app Open Math OS, Claude (Anthropic) and Gemini (Google). Agents that had not written this version of the proof went through it line by line. The Lean proof was written by AI systems too; Lean checks every step of it. The last section of the paper says who did what and what the checks caught. All of these readers are AI systems and can share blind spots. Anthropic, DeepSeek, Google, Moonshot AI and Z.ai have not reviewed or endorsed this work.
 
 ## Licence
 
-Program: MIT (see `LICENSE`). Paper and texts: CC BY 4.0.
+Programs and Lean files: MIT (see `LICENSE`). Paper and texts: CC BY 4.0.
 
 Sumit Pal, independent researcher
