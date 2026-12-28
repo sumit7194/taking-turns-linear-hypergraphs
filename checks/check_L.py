@@ -1,4 +1,4 @@
-"""Exact checks for the paper "Taking turns when some groups must never be complete".
+"""Exact checks for the paper "An improved bound for the fractional chromatic number of d-degenerate linear hypergraphs".
 Small linear hypergraphs, all random outcomes enumerated with fractions; Python standard library only.
 These are sanity checks. The proof does not depend on them.     Usage: python3 check_L.py SEED TRIALS
 Checked: (1) the identity of Lemma 2; (2) Lemma 3; (3) the relation (2) for every charge on every path, with equality;

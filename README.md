@@ -1,4 +1,4 @@
-# Taking turns when some groups must never be complete
+# An improved bound for the fractional chromatic number of d-degenerate linear hypergraphs
 
 **AI-assisted. Proved and checked by AI systems, not yet by a human expert.** The theorem has also been proved in the proof assistant Lean. I directed this work, and I am responsible for it. If you find a mistake, or an earlier paper that already has this result, please open an issue; corrections will be made in public.
 

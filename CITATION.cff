@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this work, please cite it as below."
 type: software
-title: "Taking turns when some groups must never be complete: a bound for linear hypergraphs, with checks (AI-assisted)"
+title: "An improved bound for the fractional chromatic number of d-degenerate linear hypergraphs, with checks and a Lean proof (AI-assisted)"
 version: "v0.1.0"
 license: MIT
 authors:

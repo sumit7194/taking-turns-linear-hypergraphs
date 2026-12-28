@@ -7,13 +7,14 @@
 \newcommand{\T}{\mathbb T}\newcommand{\R}{\mathbb R}\newcommand{\Z}{\mathbb Z}\newcommand{\E}{\mathbb E}\renewcommand{\P}{\mathbb P}
 \newcommand{\dist}[1]{\lVert #1\rVert}
 \newcommand{\topnote}{\begin{center}\begin{minipage}{.9\textwidth}\small This work is AI-assisted. I directed it, and I am responsible for it. No human expert has checked it yet. ``We'' in this text means me and the AI systems I work with. Who did what is told at the end.\end{minipage}\end{center}}
-\title{Taking turns when some groups must never be complete\\[4pt]\large (AI-assisted)}
+\title{\vspace*{-3em}An improved bound for the fractional chromatic number\\ of $d$-degenerate linear hypergraphs\\[4pt]\large (AI-assisted)}
+\hypersetup{pdftitle={An improved bound for the fractional chromatic number of d-degenerate linear hypergraphs (AI-assisted)},pdfauthor={Sumit Pal}}
 \author{Sumit Pal\\ \small Independent researcher}
 \date{Draft, 29 December 2026. Not for circulation.}
 \newcommand{\Bv}{\mathcal B}
 \begin{document}\maketitle\topnote
 
-\section*{Part I. In plain words}
+\section*{Part I. In plain words: taking turns when some groups must never be complete}
 
 Imagine a large hall with many machines. Some of the machines are connected in groups of three, and every group has its own fuse. If all three machines of a group run at the same moment, the fuse blows. Two of the three may run together. We want to switch the machines on and off during the day so that no fuse ever blows, and we want to be fair, so every machine should run for at least a certain part of the day. We call this part the \emph{share}. How large a share can we promise to every machine? We explain this for groups of three. Larger groups work in the same way.
 
@@ -43,7 +44,7 @@ So we ask how often this happens. It happens only if the first machines of both 
 \begin{abstract}
 Let $r\ge2$. We show that every $(r+1)$-uniform, $d$-degenerate, linear hypergraph $H$ has fractional chromatic number
 \[\chi_f(H)\le(1+o(1))\Bigl(\frac{r(2r-1)}{r-1}\cdot\frac d{\log d}\Bigr)^{1/r}\qquad(d\to\infty),\]
-with no condition on short cycles. The constant found in the literature for this class is $\frac{r(4r-1)}{r-1}$ inside the root (Dhawan, Li, Methuku, Vo and Yuan), and it is an open question whether every constant above $r$ is enough. The earlier proof removes short cycles by random sampling. Here the cycles stay, and their effect on a capped random process is bounded by a recursion.
+with no condition on short cycles. The constant found in the literature for this class is $\frac{r(4r-1)}{r-1}$ inside the root (Dhawan, Li, Methuku, Vo and Yuan), and it is an open question whether every constant above $r$ is enough. The earlier proof removes short cycles by random sampling. Here the cycles stay, and their effect on a capped random process is bounded by a recursion. Theorem \ref{main} has also been proved in the proof assistant Lean 4 with the library Mathlib.
 \end{abstract}
 
 \section{Result and what was known}
