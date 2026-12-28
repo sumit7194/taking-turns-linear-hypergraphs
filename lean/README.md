@@ -4,7 +4,11 @@ Theorem 1 of the paper is proved in the proof assistant Lean 4 with the library 
 
 ## What to read
 
-You do not have to read the 57 proof files. Lean checks them. What Lean cannot tell is whether the statement says what the paper says, so please read these three pieces:
+You do not have to read the 57 proof files. Lean checks them. What Lean cannot tell is whether the statement says what the paper says.
+
+**The easiest file to read is [`files/Restatement.lean`](files/Restatement.lean).** Its theorem `bridge_theorem1` is the whole of Theorem 1 on one page, in the terms of Mathlib only and without the definitions of this proof. It is derived from `theorem_L`. An AI session (Claude) wrote it that had written neither the paper nor the proof.
+
+The proof itself uses these three pieces:
 
 - `InLinear` in [`files/Assembly.lean`](files/Assembly.lean): a finite set `E` of edges on the vertices 0, ..., n−1. Every edge has r + 1 vertices, two different edges share at most one vertex, and in some order of the vertices each vertex is the last vertex of at most d edges.
 - `FracChromLE E κ` in the same file: there is a random set of vertices that never contains a complete edge and contains each vertex with probability at least 1/κ. This is "the fractional chromatic number is at most κ" as the paper defines it.
@@ -46,4 +50,4 @@ It compiles all files from source, four at a time, and prints the axioms at the 
 
 ## Who made it and who checked it
 
-The definitions, the theorem and the plan of the proof were written by Claude, the proofs mostly by AI agents built on Kimi, GLM and DeepSeek in the app Open Math OS. The statement was fixed before the proofs were written, and it did not change. One agent that wrote no proof compared the statements with the paper, another rebuilt all files from a clean copy, and Claude rebuilt them on another computer with another version of Lean. A separate Claude session that had written neither the statement nor the proof rebuilt them once more, wrote Theorem 1 again without the definitions used here, and derived it from `theorem_L`. No human expert has compared the statement with the paper yet. Some comments in the files name folders that are not public; they do not affect the proofs.
+The definitions, the theorem and the plan of the proof were written by Claude, the proofs mostly by AI agents built on Kimi, GLM and DeepSeek in the app Open Math OS. The statement was fixed before the proofs were written, and it did not change. One agent that wrote no proof compared the statements with the paper, another rebuilt all files from a clean copy, and Claude rebuilt them on another computer with another version of Lean. A separate Claude session that had written neither the statement nor the proof rebuilt them once more, and wrote `Restatement.lean`. No human expert has compared the statement with the paper yet. Some comments in the files name folders that are not public; they do not affect the proofs.

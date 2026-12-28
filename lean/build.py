@@ -26,5 +26,5 @@ with ThreadPoolExecutor(JOBS) as ex:
             else: done.add(m)
 if bad or len(done) < len(files): sys.exit(1)
 print(len(done), "files compiled from source; declarations that use sorry:", len(re.findall(r"declaration uses .sorry", log)))
-t = os.path.join(OUT, "PrintAxioms.lean"); names = ["PaperB.L20.theorem_L", "Sanity.inLinear_E₂", "Sanity.not_linear", "Sanity.fracChrom_gt_one"]
-open(t, "w", encoding="utf8").write("import Skeleton\nimport Sanity\n" + "".join("#print axioms %s\n" % n for n in names)); code, text = lean(t); print(text.strip()); sys.exit(code)
+t = os.path.join(OUT, "PrintAxioms.lean"); names = ["PaperB.L20.theorem_L", "bridge_theorem1", "Sanity.inLinear_E₂", "Sanity.not_linear", "Sanity.fracChrom_gt_one"]
+open(t, "w", encoding="utf8").write("import Skeleton\nimport Restatement\nimport Sanity\n" + "".join("#print axioms %s\n" % n for n in names)); code, text = lean(t); print(text.strip()); sys.exit(code)
