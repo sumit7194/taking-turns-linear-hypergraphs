@@ -1,0 +1,1 @@
+hypergraphs 100 (with 3-cycles: 92, with 4-cycles: 92); identity checked 200 times; products 2626; charge steps 507; expectations above alpha^N: 553; edge size 4: 28 hypergraphs, 20 with 3-cycles, 20 with 4-cycles, 94 charge steps; no failure

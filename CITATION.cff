@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+type: software
+title: "Taking turns when some groups must never be complete: a bound for linear hypergraphs, with checks (AI-assisted)"
+version: "v0.1.0"
+license: MIT
+authors:
+  - given-names: "Sumit"
+    family-names: "Pal"
+    affiliation: "Independent researcher"
+    orcid: "https://orcid.org/0009-0000-9541-2793"

@@ -1,0 +1,253 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.12in]{geometry}\usepackage{XCharter}\usepackage{amsmath,amssymb,amsthm,xcolor,titlesec,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\titleformat{\section}{\large\bfseries}{\thesection}{.6em}{}\titlespacing*{\section}{0pt}{15pt plus 3pt}{4pt}
+\linespread{1.06}\setlength{\parindent}{0pt}\setlength{\parskip}{6pt plus 1pt}\emergencystretch=2em
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{corollary}[theorem]{Corollary}\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\T}{\mathbb T}\newcommand{\R}{\mathbb R}\newcommand{\Z}{\mathbb Z}\newcommand{\E}{\mathbb E}\renewcommand{\P}{\mathbb P}
+\newcommand{\dist}[1]{\lVert #1\rVert}
+\newcommand{\topnote}{\begin{center}\begin{minipage}{.9\textwidth}\small This work is AI-assisted. I directed it, and I am responsible for it. No human expert has checked it yet. ``We'' in this text means me and the AI systems I work with. Who did what is told at the end.\end{minipage}\end{center}}
+\title{Taking turns when some groups must never be complete\\[4pt]\large (AI-assisted)}
+\author{Sumit Pal\\ \small Independent researcher}
+\date{Draft, 29 December 2026. Not for circulation.}
+\newcommand{\Bv}{\mathcal B}
+\begin{document}\maketitle\topnote
+
+\section*{Part I. In plain words}
+
+Imagine a large hall with many machines. Some of the machines are connected in groups of three, and every group has its own fuse. If all three machines of a group run at the same moment, the fuse blows. Two of the three may run together. We want to switch the machines on and off during the day so that no fuse ever blows, and we want to be fair, so every machine should run for at least a certain part of the day. We call this part the \emph{share}. How large a share can we promise to every machine? We explain this for groups of three. Larger groups work in the same way.
+
+The answer must depend on how many groups a machine is in. There is a useful way to count this. Write all machines in one long list. Every group then has a first, a middle and a last machine, in the order of the list. For each machine, count only the groups whose last machine it is. Suppose that we can choose the list so that this count is never more than a number $d$. A single machine may still be in a huge number of groups, as long as it is the last machine in at most $d$ of them. If we go through the list from the beginning, then at most $d$ groups become complete at each machine, and this is why the number $d$ matters.
+
+There is an easy way to give every machine a share. Switch every machine on with the same small chance. If all three machines of a group happen to be on, switch the last one off. One can promise more than this if the groups are not too close to each other. We assume that two groups never have more than one machine in common. This is our only condition.
+
+\textbf{Where the difficulty is.} Even under this condition the groups can form a \emph{loop}: group 1 has a machine in common with group 2, group 2 has another one in common with group 3, group 3 another one with group 4, and group 4 another one with group 1. For halls without loops of four groups, mathematicians know the largest share that one can always promise when $d$ is very large. For halls with such loops it is not known. One can prove that a certain share is always possible, and then try to do better.
+
+\textbf{One way to deal with loops, and what is lost.} One can remove the loops first. Choose a small part of the machines at random, so small that almost no loop is chosen completely, and leave out the few machines that still close a loop. Then use the known method on the chosen machines. In each part of the day choose again, so that every machine gets its turns. This gives the largest guaranteed share that we found in published work. But the known method gains less when it is used on a small part of the hall, so some of the possible share is lost.
+
+\textbf{What we asked, and the answer.} Can one leave the loops where they are and still promise a large share? Yes. \textbf{For groups of three, the share that our method guarantees is about $1.5$ times the published one, when $d$ is very large.} For groups of four it is about $1.3$ times, and for groups of five about $1.2$ times. The share itself shrinks when $d$ grows. The researchers who found the published share ask whether loops really make a difference. If they do not, then for groups of three one could promise about $1.7$ times our share. This is an open question.
+
+\textbf{How the method works.} We go through the list and decide by chance, one machine after the other, whether it runs. Take a group whose first machine is running, while the middle and the last one are not decided yet. Now we decide the middle machine. If it runs, the last machine must stay off, so its chance drops to zero. If the middle machine does not run, we raise the chance of the last machine a little. For example, if the middle machine runs one time in ten, then the last machine loses its chance one time in ten, and in the other nine cases its chance grows by one ninth. On average nothing changes. This idea is not ours. It comes from earlier work, which is named in Part II.
+
+A loop can disturb this balance. One machine can be the middle machine of two groups. If it does not run, the chances of two last machines go up at the same time. On average each of the two chances still stays the same, but the two are now tied together: they grow together or drop to zero together. If this happens too often, many chances reach a very high value together, and our calculation of the shares fails.
+
+So we ask how often this happens. It happens only if the first machines of both groups are already running. Each machine runs only during a small part of the day, so two particular machines rarely run together. To make sure that this stays rare, we never let a chance rise above a fixed limit. The proof shows that the disturbance is then too small to matter. A lower limit makes the proof easier and the share smaller, so the choice of the limit decides how much we can promise.
+
+\textbf{What this does not say.} The result is about very large $d$, and we do not say how large $d$ must be. It could be larger than in any real hall. We do not say that our share is the largest possible one, and we expect that it is not. If the groups are pairs, the method gives nothing new, because a pair has only two machines. No third machine has to be running before a chance is raised, so the disturbance is not rare.
+
+\textbf{How sure this is.} AI systems found the proof and wrote it down. Two AI agents that had not written this version checked it line by line, and so did two others later. The first two are built on models that also took part in finding an earlier version. A small computer program tested the main steps on small examples, which can show a mistake but cannot prove the result for large $d$. A formal proof, in which a computer checks every step, has been started and is not finished. No human expert has read the proof yet.
+
+\newpage
+\section*{Part II. The technical note}
+
+\begin{abstract}
+Let $r\ge2$. We show that every $(r+1)$-uniform, $d$-degenerate, linear hypergraph $H$ has fractional chromatic number
+\[\chi_f(H)\le(1+o(1))\Bigl(\frac{r(2r-1)}{r-1}\cdot\frac d{\log d}\Bigr)^{1/r}\qquad(d\to\infty),\]
+with no condition on short cycles. The constant found in the literature for this class is $\frac{r(4r-1)}{r-1}$ inside the root (Dhawan, Li, Methuku, Vo and Yuan), and it is an open question whether every constant above $r$ is enough. The earlier proof removes short cycles by random sampling. Here the cycles stay, and their effect on a capped random process is bounded by a recursion.
+\end{abstract}
+
+\section{Result and what was known}
+
+All hypergraphs are finite. A set of vertices is independent if it contains no edge. The fractional chromatic number $\chi_f(H)$ is the least $\kappa$ for which there is a random independent set $I$ with $\P(v\in I)\ge1/\kappa$ for all vertices $v$. A hypergraph is \emph{linear} if two different edges share at most one vertex. It is $d$-degenerate if its vertices can be ordered so that each vertex is the last vertex of at most $d$ edges. A Berge cycle of length $\ell\ge3$ consists of $\ell$ different vertices $x_1,\dots,x_\ell$ and $\ell$ different edges $e_i\supset\{x_i,x_{i+1}\}$, with indices modulo $\ell$. Logarithms are natural.
+
+\begin{theorem}\label{main}
+Fix an integer $r\ge2$ and a real number $C>\frac{r(2r-1)}{r-1}$. There is a number $d_0=d_0(r,C)$ such that every $(r+1)$-uniform, linear, $d$-degenerate hypergraph $H$ with $d\ge d_0$ satisfies
+\[\chi_f(H)\le\Bigl(\frac{C\,d}{\log d}\Bigr)^{1/r}.\]
+\end{theorem}
+
+\textbf{Earlier results on the same class.} Dhawan, Li, Methuku, Vo and Yuan \cite[Corollary 5.1]{DLMVY} have the bound of Theorem \ref{main} with every constant above $\frac{r(4r-1)}{r-1}$. They ask in Problem 5.2 whether every constant above $r$ is possible. This would be best possible: they construct $d$-degenerate hypergraphs of any fixed girth for which no constant below $r$ holds \cite[Theorem 1.5]{DLMVY}. Theorem \ref{main} lies between the two and does not answer their question. The table shows the numbers $C^{1/r}$ in front of $(d/\log d)^{1/r}$.
+
+\begin{center}\small
+\begin{tabular}{ccccc}
+\toprule
+edge size $r+1$ & Theorem \ref{main} & \cite{DLMVY}, all linear & \cite{YZ,BD}, triangle-free & lower bound \cite{DLMVY}\\
+\midrule
+3 & 2.449 & 3.742 & 3.674 & 1.414\\
+4 & 1.957 & 2.546 & 3.053 & 1.442\\
+5 & 1.748 & 2.115 & 2.643 & 1.414\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For large $r$ the ratio of the constants inside the root tends to $2$, and after taking the root the difference disappears.
+
+\textbf{Results for smaller classes.} With a condition on cycles more is known. Yu and Zhang \cite[Corollary 1.6]{YZ} proved the constant $r$ for linear hypergraphs without Berge 4-cycles, and they allow Berge triangles. So the content of Theorem \ref{main} is what happens when 4-cycles are allowed. Independently, Dhawan et al.\ \cite[Theorem 1.5]{DLMVY} proved the constant $r$ for girth at least 5. They remark that their proof also covers linear hypergraphs without 4-cycles, with straightforward modifications, and those with a degeneracy order that avoids two configurations of 3-cycles and 4-cycles. For triangle-free hypergraphs, linear or not (triangle-free in the sense of \cite{YZ,BD}, which for linear hypergraphs means that there is no Berge triangle), Yu and Zhang \cite[Corollary 1.5]{YZ} and Basu et al.\ \cite[Theorem 1.2]{BD} have the constant $(1+\frac1r)^r\,r(r+1)$ inside the root. This constant is larger than $\frac{r(2r-1)}{r-1}$ for every $r\ge2$. For girth at least 4, Dhawan \cite{Dh} proved the order $(d/\log d)^{1/r}$ earlier, and he conjectured the constant $r$ in this case.
+
+\textbf{Results for bounded maximum degree.} If all degrees are at most $\Delta$, more is known in two directions. Frieze and Mubayi \cite{FM} proved that the chromatic number of a linear hypergraph is $O((\Delta/\log\Delta)^{1/r})$. Dhawan, Methuku and Vo \cite[Corollary 1.7]{DMV} proved this with the constant $\frac{r(4r-1)}{r-1}$ inside the root and conjectured $r$. For a single independent set, Schillewaert and Verstraëte \cite[Theorem 1.2]{SV} have the size $(1-o(1))\,n\,(\frac{\log\Delta}{r\Delta})^{1/r}$ in a linear hypergraph with $n$ vertices. This is the constant $r$, so for this question their result is stronger than what follows from Theorem \ref{main}, and we claim nothing here about independence numbers of hypergraphs with bounded degree.
+
+We did not find a way to derive Theorem \ref{main} from \cite{SV}. A $d$-degenerate hypergraph can have vertices of any degree. A single large independent set also says nothing about a given vertex. Both points are visible in the hypergraph of $D$ edges that share one vertex and are otherwise disjoint. It is $1$-degenerate, its maximum degree is $D$, and for $D\ge2$ its only maximum independent set avoids the common vertex. The usual way from independent sets to $\chi_f$ is to replace vertices by several copies, and it destroys linearity.
+
+\textbf{Which parts of the method are known.} The ordered random process and the change of measure for a fixed target vertex are due to Martinsson and Steiner \cite{MS}. Dhawan \cite{Dh} extended the process to hypergraphs. The version used here, in which only the second-to-last vertex of an edge changes the weight of the last one, is in \cite{YZ} and \cite{DLMVY}, and also in \cite{BD}. A cap on the weights at a power $\alpha^{\eta}$ of the starting weight $\alpha$ is also due to Dhawan \cite{Dh} and is used in \cite{BD} and \cite{DLMVY}, with $\eta$ arbitrarily small or tending to $0$. Yu and Zhang \cite{YZ} cap the selection probability instead. In the proofs of the sharp constant, steps that affect several factors of a product are excluded or made rare by a condition on cycles. The proof sketched in \cite[Appendix A]{DLMVY} for all linear hypergraphs samples a random subset of the vertices and deletes the bad cycles, following Duke, Lefmann and Rödl \cite{DLR}.
+
+The part that we did not find elsewhere is the recursion in Lemma \ref{rec}. It bounds the effect of the short cycles inside the process. It is used with a cap $\alpha^\theta$ whose exponent $\theta$ stays above $\frac r{2r-1}$, and this is where the constant of Theorem \ref{main} comes from.
+
+\section{The process}
+
+Fix $H$ as in Theorem \ref{main} and an order of the vertices, written $x<y$, in which each vertex is the last vertex of at most $d$ edges. For a vertex $v$ let $\Bv(v)=\{e\setminus\{v\}:v=\max e\}$. Its elements are called the \emph{blocks} of $v$. There are at most $d$ of them, each has $r$ vertices, and they are disjoint because $H$ is linear.
+
+Let $0<\alpha<\rho\le\frac12$. Every vertex starts with the weight $\alpha$. Treat the vertices in order and build a set $I$. When $x$ is treated and has weight $a(x)$, put $q=a(x)$ and add $x$ to $I$ with conditional probability $q$, given everything that happened before. For $w>x$ we say that $x$ \emph{activates} $w$ if some block $S$ of $w$ has $\max S=x$ and $S\setminus\{x\}\subset I$. This is known before the random choice at $x$. By linearity, $x$ and $w$ lie in at most one common edge, so $S$ is unique. For every activated $w$ replace
+\[a(w)\quad\text{by}\quad0\ \text{ if $x$ was added, and by}\quad\min\Bigl\{\rho,\frac{a(w)}{1-q}\Bigr\}\ \text{ if not.}\]
+All weights stay in $[0,\rho]$, a weight $0$ stays $0$, and the weight of a treated vertex does not change any more.
+
+The set $I$ is independent. Indeed, suppose that all of an edge $e$ except $w=\max e$ is in $I$. Then the last vertex of $e\setminus\{w\}$ activated $w$ and was added, so $a(w)=0$ from then on, and $w$ is not added.
+
+\textbf{The modified process.} Fix a target $v$. Change the process before the step of $v$ in one point only: if $x$ activates $v$, then $x$ is not added, and the weights are updated as in the case ``not added'', with the same $q$. Write $\widetilde\P,\widetilde\E$ for this process. Let $Y=\sum-\log(1-q)$ over the steps before $v$ that activate $v$, and let $L=\log(\rho/\alpha)$.
+
+\begin{lemma}\label{measure}
+$\P(v\in I)=\widetilde\E\bigl[e^{-Y}\min\{\rho,\alpha e^Y\}\bigr]$. Hence $\ \P(v\in I)\ge\alpha\bigl(1-\widetilde\E[Y^m]/L^m\bigr)$ for every integer $m\ge1$.
+\end{lemma}
+\begin{proof}
+If a vertex that activates $v$ is added in the original process, then $v$ has weight $0$ at its step and is not added. Every other course of events before $v$ is also possible in the modified process. Its probability in the original process is $\prod(1-q)=e^{-Y}$ times its probability in the modified process, where the product runs over the steps that activate $v$. In such a course the weight of $v$ at its step is $\min\{\rho,\alpha e^Y\}$, since taking the minimum with $\rho$ after every step or only once at the end gives the same number. This proves the identity. If $Y\le L$, the expression in brackets is $\alpha$. So $\P(v\in I)\ge\alpha\,\widetilde\P(Y\le L)$, and the second claim is Markov's inequality for $Y^m$.
+\end{proof}
+
+\section{Products of weights}
+
+Fix the target $v$ and one of the two processes. A \emph{marked set} is a pair $(W,K)$ with $K\subset W$, where all vertices of $W$ come before $v$. The vertices of $K$ are called marked. At any time up to the step of $v$ let $Z(W,K)$ be the product of one factor for each $u\in W$. Before the step of $u$, the factor is its current weight. After this step, it is $\mathbf 1\{u\in I\}$ if $u$ is not marked, and it stays at the weight that $u$ had at its step if $u$ is marked. At the start $Z(W,K)=\alpha^{|W|}$.
+
+For $N\ge0$ let $F(N)$ be the largest value of $\E[Z(W,K)]/\alpha^N$ over all marked sets with $|W|=N$ and all times between the steps, up to the step of $v$. Put $F(N)=0$ if there is no such set. We want to show that $F(N)$ is close to $1$ or smaller, for all $N$ up to a slowly growing bound.
+
+\begin{lemma}\label{trivial}
+$F(N)\le(\rho/\alpha)^N$.
+\end{lemma}
+\begin{proof}
+The factors of untreated and of marked vertices are weights, so they are at most $\rho$. Now take the unmarked treated vertices of $W$ one after the other, starting with the latest one, and condition each time on everything before its step. It was added with conditional probability at most $\rho$, so its factor contributes at most $\rho$. Hence $\E[Z(W,K)]\le\rho^N$.
+\end{proof}
+
+\begin{lemma}\label{rec}
+Let $h=2r-1$. For every $N\ge1$,
+\[F(N)\le(1-\rho)^{-N^2-N}\Bigl(1+2dN^2\alpha^hF(N+h)+4N^3\sum_{k=1}^{h-1}\alpha^kF(N+k)\Bigr).\]
+\end{lemma}
+
+\begin{proof}
+Let $(W,K)$ be a marked set with $|W|=N$, and write $Z=Z(W,K)$. Consider the step of a vertex $x<v$ with weight $q$. Let $M$ be the number of vertices of $W$ that $x$ activates. Put $\delta=1$ if we are in the modified process and $x$ activates $v$, and $\delta=0$ otherwise. All expectations in the next three items are conditional on everything before the step of $x$.
+
+\begin{enumerate}\itemsep1pt
+\item Let $M=0$. Then only the factor of $x$ can change. If $x\in W$ is not marked, this factor changes from $q$ to an indicator with expectation $q$ or $0$. So the expectation of $Z$ does not increase.
+\item Let $M\ge1$, and let $x\in W$ be unmarked. If $x$ is added, an activated vertex of $W$ gets weight $0$. If $x$ is not added, the factor of $x$ becomes $0$. So $Z$ becomes $0$ in both cases.
+\item Let $M\ge1$, and let $x$ be marked or not in $W$. If $x$ is added, $Z$ becomes $0$. If not, $M$ factors grow by at most $(1-q)^{-1}$ each. Not adding $x$ has probability $1-q$ if $\delta=0$ and $1$ if $\delta=1$. So the expectation of the new value is at most $(1-q)^{-J}Z$ with $J=M-1+\delta$.
+\end{enumerate}
+
+\textbf{Steps of marked vertices.} In item 3 with $x\in W$ we have $J\le M\le N$, and there are at most $N$ such steps. Let $\Lambda$ be the sum of $J$ over these steps so far. Then $\Lambda\le N^2$ always. The product $U=Z(1-\rho)^\Lambda$ does not increase in expectation at the steps of vertices in $W$, because $q\le\rho$.
+
+\textbf{Steps outside $W$.} Let $x\notin W$. If $M=0$ or $J=0$, the expectation of $Z$ does not increase, by items 1 and 3. Let $M\ge1$ and $J\ge1$. Since $1-(1-q)^J\le Jq$ and $J\le M\le N$, the expected increase of $Z$ is at most
+\begin{equation}\label{inc}
+\bigl((1-q)^{-J}-1\bigr)Z\le(1-\rho)^{-N}\,J\,qZ.
+\end{equation}
+The same bound holds for $U$, because $\Lambda$ does not change at the step of $x\notin W$ and $(1-\rho)^\Lambda\le1$.
+
+We compare $qZ$ with a product for a larger marked set. Suppose that $x$ activates $w,w'\in W$ with $w\ne w'$ through the edges $e\ni x,w$ and $e'\ni x,w'$. Let
+\[W'=W\cup\{x\}\cup(e\setminus\{w,x\})\cup(e'\setminus\{w',x\}),\qquad K'=K\cup\{x\}.\]
+We call this a \emph{pair charge} at $x$. Just before the step of $x$ we have
+\begin{equation}\label{charge}
+qZ(W,K)=Z(W',K').
+\end{equation}
+Indeed, the factor of $x$ is $q$, the vertices of $e\setminus\{w,x\}$ and $e'\setminus\{w',x\}$ are treated and belong to $I$, so each of them that is new is unmarked and contributes the factor $1$, and the old factors do not change. In the same way, if $x$ activates $w\in W$ and the target $v$, we use the edge through $x$ and $v$ in place of $e'$ and call this a \emph{target charge}. All vertices of $W'$ come before $v$.
+
+If $M\ge2$, then $J\le M\le M(M-1)$, which is the number of ordered pairs $(w,w')$ of activated vertices of $W$. If $M=1$ and $J\ge1$, then $\delta=1$, $J=1$, and there is one target charge. So by \eqref{inc} and \eqref{charge} the expected increase of $U$ at the step of $x$ is at most $(1-\rho)^{-N}\sum Z(W',K')$, where the sum runs over the charges at $x$.
+
+\textbf{Counting the charges.} The sets $W'$ depend only on $H$, on $W$ and on the choice of $x,w,w'$. We count all choices that $H$ allows. The edges $e$ and $e'$ are different, because their last vertices are different. They share $x$ and nothing else, by linearity. So the sets $e\setminus\{w,x\}$ and $e'\setminus\{w',x\}$ are disjoint and have $r-1$ vertices each. Hence $|W'|=N+k$ with $1\le k\le1+2(r-1)=h$.
+
+Let $k=h$. For a pair charge we choose $(w,w')$ in at most $N^2$ ways and $e$ in at most $d$ ways, because $w$ is the last vertex of $e$. Then $x$ is the second-to-last vertex of $e$, and $e'$ is the only edge through $x$ and $w'$. For a target charge we choose $w$ and $e$, then $x$ is known, and so is the edge through $x$ and $v$. Together these are at most $dN^2+dN\le2dN^2$ charges.
+
+Let $k<h$. Then some vertex $y$ of $e\setminus\{w,x\}$ or of $e'\setminus\{w',x\}$ was already in $W$. For a pair charge we choose $w,w',y$ in $W$ and one of the two cases. If $y\in e$, then $y$ and $w$ determine $e$ and $x$, and $x$ and $w'$ determine $e'$. The case $y\in e'$ is the same with the roles exchanged. For a target charge we choose $w,y$. If $y\in e$, then $e$ and $x$ are determined, and so is the edge through $x$ and $v$. If $y$ lies in the edge through $x$ and $v$, then $y$ and $v$ determine this edge and $x$, and $x$ and $w$ determine $e$. Together these are at most $2N^3+2N^2\le4N^3$ charges, for all $k<h$ together.
+
+\textbf{Conclusion.} Add the expected increases of $U$ over all steps. Which charges occur is random, but all products $Z(W',K')$ are nonnegative, so we may sum over all charges that $H$ allows. At any time
+\begin{equation}\label{sumcharge}
+\E[U]\le\alpha^N+(1-\rho)^{-N}\sum\E[Z(W',K')],
+\end{equation}
+where each expectation is taken just before the step of the vertex $x$ of its charge. By the definition of $F$ it is at most $\alpha^{N+k}F(N+k)$. With the numbers of charges from above we get
+\[\E[U]\le\alpha^N+(1-\rho)^{-N}\Bigl(2dN^2\alpha^{N+h}F(N+h)+4N^3\sum_{k=1}^{h-1}\alpha^{N+k}F(N+k)\Bigr).\]
+Since $Z\le(1-\rho)^{-N^2}U$, division by $\alpha^N$ gives the claim.
+\end{proof}
+
+\section{Iterating the recursion}
+
+Let $h=2r-1$. Fix $\theta$ with $\frac rh<\theta<1$ and $a>0$. For large $d$ put
+\[\alpha=\Bigl(\frac{a\log d}d\Bigr)^{1/r},\qquad\rho=\alpha^\theta,\qquad m=\lfloor\log\log d\rfloor.\]
+The cap $\rho$ is thus a fixed power of the starting weight.
+
+\begin{lemma}\label{iterate}
+As $d\to\infty$, $F(N)\le1+o(1)$ for all $1\le N\le rm$, uniformly in $N$, $H$, the order, the target $v$ and the choice of the process.
+\end{lemma}
+\begin{proof}
+Let $b=\rho/\alpha$, $D=m^2$, $N_*=rm+Dh$ and $C_*=(1-\rho)^{-N_*^2-N_*}$. For $1\le N\le N_*$ Lemma \ref{rec} gives $F(N)\le C_*(1+\sum_{k=1}^ha_kF(N+k))$ with $a_h=2dN_*^2\alpha^h$ and $a_k=4N_*^3\alpha^k$ for $k<h$. Let $A=\sum_ka_k$ and $B=\sum_ka_kb^k$. We first estimate these numbers.
+
+We have $N_*=O(m^2)$ and $d\alpha^r=a\log d$. So $d\alpha^h=(a\log d)\,\alpha^{r-1}$, and $A\to0$ because $r\ge2$. Next, $\alpha^kb^k=\alpha^{\theta k}$, so
+\begin{equation}\label{B}
+B\le2N_*^2\,d\alpha^{\theta h}+4hN_*^3\alpha^\theta\le d^{-\eta}
+\end{equation}
+for some fixed $\eta>0$ and large $d$. Here we use $\theta h>r$: up to a power of $\log d$, the number $d\alpha^{\theta h}$ equals $d^{1-\theta h/r}$. Finally, $1\le C_*^D\le\exp(2\rho D(N_*^2+N_*))\to1$, because $\rho$ is at most a negative power of $d$ times a power of $\log d$.
+
+Let $d$ be so large that $\rho\le\frac12$ and $A<1$. We show by induction on $j$ that for $0\le j\le D$ and $1\le N\le N_*-jh$
+\begin{equation}\label{ind}
+F(N)\le C_*^{\,j}\Bigl(\frac1{1-A}+B^{\,j}b^N\Bigr).
+\end{equation}
+For $j=0$ this follows from Lemma \ref{trivial}. For the step from $j$ to $j+1$ let $N\le N_*-(j+1)h$. Then \eqref{ind} holds for all $N+k$ with $k\le h$, and
+\[F(N)\le C_*^{\,j+1}\Bigl(1+\frac A{1-A}+B^{\,j}b^N\sum_ka_kb^k\Bigr)=C_*^{\,j+1}\Bigl(\frac1{1-A}+B^{\,j+1}b^N\Bigr).\]
+Take $j=D$ and $N\le rm$. Since $\log b=O(\log d)$, we get $\log(B^Db^N)\le-\eta m^2\log d+O(m\log d)\to-\infty$. So the right side of \eqref{ind} is $1+o(1)$. All estimates depend only on $r,\theta,a$ and $d$.
+\end{proof}
+
+\section{Proof of Theorem \ref{main}}
+
+\begin{lemma}\label{moment}
+With the parameters above and $Q=d\alpha^r=a\log d$, $\ \widetilde\E[Y^m]\le(1+o(1))\,Q^m$, uniformly in $H$ and $v$.
+\end{lemma}
+\begin{proof}
+For a block $S$ of $v$ let $z=\max S$, and let $X_S$ be the weight of $z$ at its step if $S\setminus\{z\}\subset I$, and $0$ otherwise. Then $0\le X_S\le\rho$ and $Y=\sum_S-\log(1-X_S)\le\kappa\sum_SX_S$ with $\kappa=-\log(1-\rho)/\rho=1+O(\rho)$.
+
+For $s\le m$ different blocks, the product of the numbers $X_S$ is $Z(W,K)$ just before the step of $v$, where $W$ is the union of the blocks and $K$ is the set of their last vertices. The blocks are disjoint, so $|W|=rs\le rm$. By Lemma \ref{iterate}, the expectation of this product is at most $(1+o(1))\alpha^{rs}$.
+
+Expand $(\sum_SX_S)^m$ into a sum over all sequences $(S_1,\dots,S_m)$ of blocks. If exactly $s$ different blocks occur in a sequence, then $\prod_iX_{S_i}$ is at most $\rho^{m-s}$ times the product over these $s$ blocks. So $\widetilde\E[(\sum_SX_S)^m]\le(1+o(1))\,T_m$, where $T_j$ denotes the sum of $\rho^{j-s}\alpha^{rs}$ over all sequences of $j$ blocks, and $s$ is the number of different blocks in the sequence. If we extend a sequence of length $j$ by one block, then this block either occurs already, which gives at most $j$ choices and the factor $\rho$, or it is new, which gives at most $d$ choices and the factor $\alpha^r$. Hence $T_{j+1}\le(Q+j\rho)\,T_j$, and with $T_0=1$
+\[T_m\le\prod_{j=0}^{m-1}(Q+j\rho)\le Q^m\exp\Bigl(\frac{m^2\rho}{2Q}\Bigr).\]
+Since $m^2\rho\to0$ and $Q\to\infty$, both $\kappa^m$ and the last factor tend to $1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{main}]
+Let $C>\frac{r(2r-1)}{r-1}$. The number $\frac{1-\theta}r$ tends to $\frac1r\bigl(1-\frac r{2r-1}\bigr)=\frac{r-1}{r(2r-1)}>\frac1C$ as $\theta\downarrow\frac r{2r-1}$. So we can fix $\theta\in(\frac r{2r-1},1)$ and $a$ with $\frac1C<a<\frac{1-\theta}r$. We have
+\[L=\log\frac\rho\alpha=(1-\theta)\log\frac1\alpha=\frac{1-\theta}r\log d-O(\log\log d).\]
+Hence $Q/L$ tends to $\frac{ar}{1-\theta}<1$. Because $m\to\infty$, Lemma \ref{moment} gives $\widetilde\E[Y^m]/L^m\le(1+o(1))(Q/L)^m\to0$. By Lemma \ref{measure}, $\P(v\in I)\ge(1-o(1))\,\alpha$. The original process does not depend on $v$, and the estimate is uniform in $v$ and $H$. So the random set $I$ shows that
+\[\chi_f(H)\le(1+o(1))\,\alpha^{-1}=(1+o(1))\Bigl(\frac d{a\log d}\Bigr)^{1/r}.\]
+Since $\frac1a<C$, the right side is at most $(Cd/\log d)^{1/r}$ for all $d\ge d_0(r,C)$.
+\end{proof}
+
+\section{Where the method stops}
+
+\begin{itemize}\itemsep2pt
+\item \textbf{The constant.} Lemma \ref{iterate} needs $\theta>\frac r{2r-1}$. If $\theta\le\frac r{2r-1}$, then $d\alpha^{\theta h}$ does not tend to $0$, so $B$ in \eqref{B} does not become small and repeating the recursion does not help. The constant that comes out of the proof is $\frac r{1-\theta}$, so a better choice of the parameters cannot go below $\frac{r(2r-1)}{r-1}$. This is a limit of the proof. It does not show that the theorem is best possible.
+\item \textbf{Where the loss is.} The critical term comes from steps in which $x$ activates exactly two vertices, both among $W\cup\{v\}$, and all other vertices of the two edges are new. If $x$ activates $g\ge3$ such vertices, one can charge all $g$ edges together. Then $k=1+g(r-1)$, there are at most $dN^{g}$ choices, and $\theta k>r$ holds already at $\theta=\frac r{2r-1}$. A better constant would follow from a better starting bound for $F(N)$ than Lemma \ref{trivial}.
+\item \textbf{Graphs.} For $r=1$ we have $h=1$, and the condition $\frac rh<\theta<1$ cannot be satisfied. For graphs with many 4-cycles, Allen, Dhawan and Noel \cite[Section 4]{ADN} describe an example in which a process of this kind loses a constant factor. Basu et al.\ \cite[Section 7]{BD} expect a similar limitation for triangle-free hypergraphs, which need not be linear, and they note that the example does not extend directly. Linearity is what makes the case $r\ge2$ different here, because a step that activates two vertices needs $2(r-1)$ further vertices in $I$.
+\item \textbf{What is not claimed.} We give no explicit $d_0$. We say nothing about ordinary colourings. In a $d$-degenerate linear hypergraph the bound holds for all vertices at once, but we do not adapt it to the individual degrees of the vertices, which is Problem 5.3 in \cite{DLMVY}.
+\item \textbf{The search for earlier work.} We searched arXiv, zbMATH Open, Google Scholar, including the lists of papers that cite \cite{Dh,DLMVY,YZ,BD,ADN}, MathOverflow and the general web, up to 29 December 2026. MathSciNet was not searched. We did not find Theorem \ref{main} or a better constant for this class. This does not prove that it is new. The papers from 2026 cited here are preprints, and we have not checked their proofs.
+\end{itemize}
+
+\section*{How it was checked}
+
+\textbf{What I did.} When I start a project with AI systems, I start at the edge of what I know, so that I learn something new. I do not claim skill in mathematics; my part is directing the work. I chose to put groups of AI agents on open problems, mainly to learn how to direct such groups and how to keep them honest. An earlier version of this work had a condition on the number of 4-cycles. I decided to go on with this problem and to try for a stronger statement, and I dropped other directions for it. I asked for the search for earlier work to be done again by hand and in more places.
+
+\textbf{What the AI systems did.} A group of agents built on Kimi (Moonshot AI), GLM (Z.ai) and DeepSeek (DeepSeek), run in Open Math OS, found the theorem and its proof for hypergraphs without Berge triangles. Gemini (Google) had found the first, weaker version. Claude (Anthropic) noticed that the proof does not use the absence of Berge triangles, wrote the version for all linear hypergraphs, wrote and ran the script, compared the result with the papers cited here, and wrote this text.
+
+\textbf{The checks.}
+\begin{itemize}\itemsep1pt
+\item Two agents, built on GLM and Kimi, checked the proof for all linear hypergraphs line by line. They worked separately and did not see each other's reports before they had written their own. Neither found a gap. They had not written this proof, but models of the same two families had taken part in finding the version without Berge triangles.
+\item This text states the same proof with a shorter estimate of the moments. A separate Claude session, which knew only this text and the cited papers, read it as a hostile referee and found no error in the proof. It also wrote its own exact test of Lemma \ref{rec} on 696 small hypergraphs, without a failure. After this, Gemini read the whole text as a hostile referee, without knowing the other reports. It found no error in the proof either, and its own exact test of Lemmas \ref{measure} to \ref{rec} on 18 small hypergraphs had no failure.
+\item The script \texttt{check\_L.py} takes random linear hypergraphs with edge size 3 on 7 vertices or edge size 4 on 10 vertices, and it goes through all random outcomes with exact fractions. We ran it on 300 hypergraphs (seeds 1, 2 and 3, with 100 each). Of these, 279 contain Berge triangles, 279 contain Berge 4-cycles, and 71 have edge size 4. The script confirmed the identity in Lemma \ref{measure} for 600 targets. For 7,904 choices of a marked set, a target and a process it confirmed Lemma \ref{trivial}, equation \eqref{charge} in all 1,586 cases in which a charge occurred, inequality \eqref{sumcharge} with only the charges that occur, and the four counts. The expectation of a product was above $\alpha^N$ in 1,726 cases, so the correction cannot simply be left out. The small examples say nothing about large $d$, and the proof does not depend on them.
+\item A formal proof in Lean has been started. So far only the counterpart of Lemma \ref{trivial} and some auxiliary steps are complete. The theorem itself is \emph{not} formally verified.
+\end{itemize}
+
+\textbf{What the checks caught.} The first search for earlier work had passed over \cite{SV}, because only its abstract had been read. That paper settles the question of a single independent set under a bound on the degrees with a better constant, and claims about independence numbers were left out for this reason. The hostile reading, and a second look at the sources after it, found that an earlier version of this text gave the credit for the cap and for the update rule to the wrong papers. One of the two checking agents reported two mistakes in the proof and withdrew both, since it had misread a sign and a symbol. In the first attempt at a formal proof, one step had been stated with an assumption that can never hold, so it proved nothing, and this was found and removed.
+
+These checks are not human peer review. Anthropic, DeepSeek, Google, Moonshot AI and Z.ai have not reviewed or endorsed this work.
+
+\begin{thebibliography}{99}\small\itemsep1pt
+\bibitem{ADN} P.~Allen, A.~Dhawan and J.~A.~Noel, Sharp bounds for the fractional chromatic number of high-girth $d$-degenerate graphs, \href{https://arxiv.org/abs/2607.26271}{arXiv:2607.26271} (2026).
+\bibitem{BD} A.~Basu, A.~Dhawan, L.~Li, B.~Liu, E.~Luo, A.~Methuku and M.-Q.~Vo, On random independent sets and colorings of triangle-free hypergraphs, \href{https://arxiv.org/abs/2612.22631}{arXiv:2612.22631} (2026).
+\bibitem{Dh} A.~Dhawan, Fractional coloring via entropy, \href{https://arxiv.org/abs/2603.17730}{arXiv:2603.17730} (2026).
+\bibitem{DLMVY} A.~Dhawan, L.~Li, A.~Methuku, M.-Q.~Vo and K.~Yuan, Random independent sets in uncrowded hypergraphs, \href{https://arxiv.org/abs/2610.08707}{arXiv:2610.08707} (2026).
+\bibitem{DMV} A.~Dhawan, A.~Methuku and M.-Q.~Vo, List coloring uncrowded hypergraphs at the shattering threshold, \href{https://arxiv.org/abs/2606.18048}{arXiv:2606.18048} (2026).
+\bibitem{DLR} R.~A.~Duke, H.~Lefmann and V.~Rödl, On uncrowded hypergraphs, Random Structures Algorithms 6 (1995), 209--212. \href{https://doi.org/10.1002/rsa.3240060208}{doi:10.1002/rsa.3240060208}
+\bibitem{FM} A.~Frieze and D.~Mubayi, Coloring simple hypergraphs, J.~Combin.\ Theory Ser.~B 103 (2013), 767--794. \href{https://doi.org/10.1016/j.jctb.2013.09.003}{doi:10.1016/j.jctb.2013.09.003}
+\bibitem{MS} A.~Martinsson and R.~Steiner, Random independent sets in triangle-free graphs, Forum Math.\ Sigma 13 (2025), e156. \href{https://doi.org/10.1017/fms.2025.10112}{doi:10.1017/fms.2025.10112}
+\bibitem{SV} J.~Schillewaert and J.~Verstraëte, Maximal independent sets in set systems, \href{https://arxiv.org/abs/2611.20167}{arXiv:2611.20167} (2026).
+\bibitem{YZ} J.~Yu and J.~Zhang, Random independent sets in triangle-free and linear Berge-$C_4$-free hypergraphs, \href{https://arxiv.org/abs/2610.06499}{arXiv:2610.06499} (2026).
+\end{thebibliography}
+\end{document}
